@@ -6,32 +6,25 @@ import {
   uploadBytesResumable,
   getDownloadURL,
   listAll,
-  deleteObject,
+  deleteObject
 } from "firebase/storage";
 
-// ✅ Firebase Config from .env
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
-  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  apiKey: "AIzaSyCqlnl_4FeFeCZduGhV8BcvOdHb0bojVdQ",
+  authDomain: "my-portfolio-fac71.firebaseapp.com",
+  projectId: "my-portfolio-fac71",
+  storageBucket: "my-portfolio-fac71.appspot.com",  // ✅ fix here
+  messagingSenderId: "96113354362",
+  appId: "1:96113354362:web:b34695f1e0c7ef097ebdc3",
 };
 
-// ✅ Initialize Firebase
 const app = initializeApp(firebaseConfig);
 const storage = getStorage(app);
 
-/**
- * 🔼 Upload a certificate file to Firebase Storage under `certificates/` folder.
- * @param {File} file - The file user selects
- * @param {Function} onProgress - Callback(percent)
- * @returns {Promise<{ name: string, origName: string, url: string }>}
- */
+// ✅ Functions
 export function uploadCertificate(file, onProgress = () => {}) {
   return new Promise((resolve, reject) => {
-    const safeName = file.name.replace(/\s+/g, "_"); // space hatao
+    const safeName = file.name.replace(/\s+/g, "_");
     const filename = `${Date.now()}_${safeName}`;
     const storageRef = ref(storage, `certificates/${filename}`);
     const uploadTask = uploadBytesResumable(storageRef, file);
@@ -39,9 +32,7 @@ export function uploadCertificate(file, onProgress = () => {}) {
     uploadTask.on(
       "state_changed",
       (snapshot) => {
-        const percent = Math.round(
-          (snapshot.bytesTransferred / snapshot.totalBytes) * 100
-        );
+        const percent = Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100);
         onProgress(percent);
       },
       (error) => reject(error),
@@ -53,27 +44,17 @@ export function uploadCertificate(file, onProgress = () => {}) {
   });
 }
 
-/**
- * 📂 List all certificates
- * @returns {Promise<Array<{ name: string, url: string }>>}
- */
 export async function listCertificates() {
   const listRef = ref(storage, "certificates/");
   const res = await listAll(listRef);
-  const items = await Promise.all(
+  return Promise.all(
     res.items.map(async (itemRef) => {
       const url = await getDownloadURL(itemRef);
       return { name: itemRef.name, url };
     })
   );
-  // Newest first
-  return items.sort((a, b) => b.name.localeCompare(a.name));
 }
 
-/**
- * ❌ Delete a certificate
- * @param {string} storageName - File name in Firebase storage
- */
 export async function deleteCertificate(storageName) {
   const delRef = ref(storage, `certificates/${storageName}`);
   return deleteObject(delRef);

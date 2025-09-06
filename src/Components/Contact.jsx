@@ -40,21 +40,21 @@ export default function Contact() {
         {/* Social Links */}
         <div className="flex justify-center gap-6 mt-10">
           <a
-            href="https://github.com/your-github-username"
+            href=" http://github.com/hsachan295-source"
             target="_blank"
             className="text-gray-800 hover:text-indigo-600 text-xl"
           >
             💻 GitHub
           </a>
           <a
-            href="https://linkedin.com/in/your-linkedin-username"
+            href="https://www.linkedin.com/in/harsh-sachan-b3b24a2a2?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
             target="_blank"
             className="text-gray-800 hover:text-indigo-600 text-xl"
           >
             🔗 LinkedIn
           </a>
           <a
-            href="mailto:your-email@example.com"
+            href="mailto:hsachan295@gmail.com?subject=Contact%20from%20Portfolio&body=Hi%20Harsh,"
             className="text-gray-800 hover:text-indigo-600 text-xl"
           >
             📧 Email

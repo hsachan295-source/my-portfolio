@@ -1,4 +1,4 @@
- @tailwind base;
+@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
@@ -7,21 +7,35 @@
   .btn {
     @apply px-4 py-2 rounded-lg font-semibold shadow-md transition transform hover:scale-105;
   }
+
   .btn-primary {
     @apply bg-indigo-600 text-white hover:bg-indigo-700;
   }
+
   .btn-secondary {
     @apply bg-gray-800 text-white hover:bg-gray-900;
   }
+
   .btn-linkedin {
     @apply bg-blue-600 text-white hover:bg-blue-700;
   }
+
   .btn-glass {
     @apply px-4 py-2 bg-white/40 backdrop-blur-md rounded-lg text-indigo-700 font-bold shadow-lg transition transform hover:scale-105 hover:bg-white/60;
   }
 
+  /* ✅ CV Button custom style */
+  .btn-cv {
+    @apply px-6 py-3 rounded-lg font-semibold text-white shadow-lg 
+           transition transform hover:scale-105;
+    background: linear-gradient(to right, #dc6d6d, #4b0d7e); /* white → dark purple */
+  }
 
+  .btn-cv:hover {
+    background: linear-gradient(to right, #480c88, #37077e); /* light purple → deep purple */
+  }
 }
+
 
 
 

@@ -35,18 +35,17 @@ export default function Hero() {
         className="flex gap-4 flex-wrap justify-center"
       >
         {/* Resume Download */}
-        <a
-          href="/Harsh_Sachan_Resume.pdf"
+        <a 
+          href= "/Harsh_Sachan_Resume_pdf.pdf"
           download
-          className="px-6 py-3 bg-indigo-600 text-white rounded-lg shadow 
-                     hover:bg-indigo-700 transition transform hover:scale-105"
+          className="btn-cv"
         >
           📄 Download CV
         </a>
 
         {/* GitHub */}
         <a
-          href="https://github.com/harsh-sachan"   // ✅ apna GitHub username daalna
+          href="http://github.com/hsachan295-source"   // ✅ apna GitHub username daalna
           target="_blank"
           className="px-6 py-3 bg-gray-800 text-white rounded-lg shadow 
                      hover:bg-gray-900 transition transform hover:scale-105"
@@ -56,7 +55,7 @@ export default function Hero() {
 
         {/* LinkedIn */}
         <a
-          href="https://www.linkedin.com/in/harsh-sachan-b3b24a2a2"
+          href=" https://www.linkedin.com/in/harsh-sachan-b3b24a2a2?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
           target="_blank"
           className="px-6 py-3 bg-blue-600 text-white rounded-lg shadow 
                      hover:bg-blue-700 transition transform hover:scale-105"
